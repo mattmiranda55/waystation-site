@@ -1,0 +1,216 @@
+<script setup lang="ts">
+import { Ban, ChartLine, CodeXml, Funnel, Palette, Webhook } from 'lucide-vue-next'
+import { screenshot } from '../site'
+import BrowserFrame from './BrowserFrame.vue'
+import RouteStop from './RouteStop.vue'
+
+const features = [{
+    milestone: 'v0.1',
+    title: 'Contacts and companies',
+    body: 'Every contact has an owner, a lifecycle stage and a timeline of emails, opens, clicks and notes.',
+    points: [
+        'Custom fields, tags and owners',
+        'Contacts join their company by email domain',
+        'Lifecycle stage history for funnel reporting',
+        'Importers for HubSpot, Sendy and CSV',
+    ],
+    shot: 'contact',
+    alt: 'Contact page',
+}, {
+    milestone: 'v0.1',
+    title: 'Email campaigns',
+    body: "Send to a list or segment through Amazon SES, throttled to your account's send rate across every worker.",
+    points: [
+        'Open and click reports, with machine opens flagged',
+        'Bounces and complaints suppressed automatically',
+        'One-click unsubscribe for Gmail and Yahoo',
+        'Subscription types and a preference center',
+    ],
+    shot: 'campaign-report',
+    alt: 'Campaign report',
+}, {
+    milestone: 'v0.2',
+    title: 'Sales sequences',
+    body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies.",
+    points: [
+        'Email, wait and task steps',
+        "Replies unenroll the contact. Out-of-office replies don't.",
+        "Business-hours sending in the rep's timezone",
+        'Daily send limits per mailbox',
+    ],
+    shot: 'sequence-builder',
+    alt: 'Sequence builder',
+}, {
+    milestone: 'v0.3',
+    title: 'Inbound leads',
+    body: 'Embedded forms and the API create contacts, drop them in a lead inbox and route them to an owner or team.',
+    points: ['Form builder with embed code', 'Routing rules by team', 'Slack notifications and lead claiming'],
+    shot: 'leads',
+    alt: 'Lead inbox',
+}]
+
+const more = [{
+    icon: Funnel,
+    title: 'Lists and segments',
+    body: 'Static lists and dynamic segments on fields, tags and engagement, with membership history.',
+}, {
+    icon: Ban,
+    title: 'Suppression list',
+    body: 'Permanent until someone removes it, with a note. Searchable by address or domain.',
+}, {
+    icon: Webhook,
+    title: 'Webhooks',
+    body: 'Keep suppressions in sync with your other senders. Every delivery is stored and can be resent.',
+}, {
+    icon: CodeXml,
+    title: 'REST API and MCP server',
+    body: 'A documented API with personal access tokens, and an MCP server with OAuth sign-in.',
+}, {
+    icon: ChartLine,
+    title: 'Analytics',
+    body: 'Email trends, audience growth, rep activity and the lifecycle funnel on shared dashboards.',
+}, {
+    icon: Palette,
+    title: 'Your branding',
+    body: 'Set a brand color and logo for the app, public pages and emails.',
+}]
+</script>
+
+<template>
+    <RouteStop id="features" label="02 / Features" title="Contacts, campaigns and sequences in one place.">
+        <div v-for="(feature, i) in features" :key="feature.title" class="feature" :class="{ flip: i % 2 }">
+            <div class="copy">
+                <span class="milestone">{{ feature.milestone }}</span>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.body }}</p>
+                <ul>
+                    <li v-for="point in feature.points" :key="point">{{ point }}</li>
+                </ul>
+            </div>
+            <BrowserFrame :src="screenshot(feature.shot)" :alt="feature.alt" />
+        </div>
+
+        <div class="grid">
+            <div v-for="item in more" :key="item.title" class="cell">
+                <component :is="item.icon" :size="22" />
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.body }}</p>
+            </div>
+        </div>
+    </RouteStop>
+</template>
+
+<style scoped>
+.feature {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.feature + .feature {
+    border-top: 1px solid var(--border);
+}
+
+.feature.flip .copy {
+    order: 2;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 6px 0 12px;
+}
+
+.copy p {
+    color: var(--muted);
+    margin: 0 0 16px;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+}
+
+li {
+    position: relative;
+    padding-left: 22px;
+}
+
+li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.milestone {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent-soft-text);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.cell {
+    background: var(--surface);
+    padding: 24px;
+}
+
+.cell svg {
+    color: var(--accent);
+    margin-bottom: 14px;
+}
+
+h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.cell p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+@media (max-width: 860px) {
+    .feature {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .feature.flip .copy {
+        order: 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

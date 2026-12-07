@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Waystation: a CRM you host</title>
+        <meta
+            name="description"
+            content="An open-source CRM you host yourself, with contacts, sales sequences and email campaigns in one app. No per-contact pricing."
+        />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="canonical" href="https://waystation.mattmiranda.dev/" />
+        <meta property="og:title" content="Waystation" />
+        <meta property="og:description" content="An open-source CRM you host yourself. No per-contact pricing." />
+        <meta property="og:url" content="https://waystation.mattmiranda.dev/" />
+        <meta property="og:image" content="https://lava.mattmiranda.dev/waystation/contacts-light.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            // Runs before the first paint so a saved dark theme doesn't flash light.
+            const saved = localStorage.getItem('theme')
+            const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+            document.documentElement.classList.toggle('dark', dark)
+        </script>
+    </head>
+    <body>
+        <div id="app"></div>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
