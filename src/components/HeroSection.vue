@@ -6,11 +6,11 @@ import BrowserFrame from './BrowserFrame.vue'
 <template>
     <div class="hero">
         <div class="wrap">
-            <span class="status"><i />Early development. v0.1 in progress.</span>
-            <h1>A CRM you host, with <em>no per&#8209;contact pricing</em>.</h1>
+            <span class="status"><i />Early development. The API and MCP server are working.</span>
+            <h1>A CRM <em>without limits</em>.</h1>
             <p class="lede">
-                Waystation keeps contacts, email campaigns and sales sequences in one app on your own infrastructure. Campaigns
-                send through your Amazon SES account.
+                No caps on contacts, lists, users or send size, and no per-contact pricing. Contacts, email campaigns and sales
+                sequences live in one app, and campaigns send through your own Amazon SES account.
             </p>
             <div class="ctas">
                 <a class="btn btn-primary" :href="repo">View on GitHub</a>

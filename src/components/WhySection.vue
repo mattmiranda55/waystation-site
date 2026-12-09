@@ -2,26 +2,28 @@
 import RouteStop from './RouteStop.vue'
 
 const rows = [
-    ['Pricing', 'Grows with your contact count', 'No limit on contacts, lists or send size'],
-    ['Campaign email', "Vendor's sending, or a separate tool", 'Your own Amazon SES account'],
+    ['Contacts', 'Priced by contact tier', 'No limit'],
+    ['Users', 'Priced per seat', 'No limit'],
+    ['Lists and segments', 'Capped by plan', 'No limit'],
+    ['Email sends', 'Monthly cap tied to your tier', 'Your Amazon SES quota, at SES prices'],
     ['Sales email', 'Synced through the vendor', "Each rep's Microsoft 365 mailbox"],
-    ['Your data', "On the vendor's servers", 'In your database, on your infrastructure'],
+    ['Your data', "On the vendor's servers", 'In your own database'],
     ['Source code', 'Closed', 'Open, under AGPL-3.0'],
 ]
 </script>
 
 <template>
-    <RouteStop id="why" label="01 / Why Waystation" title="Hosted CRMs bill by contact tier, even when sending is cheap.">
+    <RouteStop id="why" label="01 / Why Waystation" title="Most CRMs bill by contact tier, even when sending is cheap.">
         <template #intro>
-            Teams often add a second tool for campaigns, which splits contacts across two systems. Waystation keeps them together
-            on servers you control.
+            Teams often add a second tool for campaigns to keep the bill down, which splits contacts across two systems. Waystation
+            keeps them together, and the cost doesn't change as your list grows.
         </template>
         <div class="scroll">
             <table>
                 <thead>
                     <tr>
                         <th><span class="sr-only">Topic</span></th>
-                        <th>Typical hosted CRM</th>
+                        <th>Typical CRM</th>
                         <th>Waystation</th>
                     </tr>
                 </thead>

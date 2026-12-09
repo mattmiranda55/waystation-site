@@ -1,23 +1,52 @@
 <script setup lang="ts">
+import { Check } from 'lucide-vue-next'
 import RouteStop from './RouteStop.vue'
 
-const stations = [{
+type Station = {
+    when: string
+    title: string
+    now?: boolean
+    items: { text: string, done?: boolean }[]
+}
+
+const stations: Station[] = [{
     when: 'v0.1 · In progress',
     title: 'Contacts and campaigns',
     now: true,
-    items: ['Contacts, companies and importers', 'Lists and segments', 'Campaigns through Amazon SES', 'Suppression list and webhooks'],
+    items: [
+        { text: 'Sign-in, password reset and first-run setup', done: true },
+        { text: 'Contacts, companies and importers' },
+        { text: 'Lists and segments' },
+        { text: 'Campaigns through Amazon SES' },
+        { text: 'Suppression list and webhooks' },
+    ],
 }, {
     when: 'v0.2',
     title: 'Sequences',
-    items: ['Microsoft 365 mailboxes', 'Sequence builder with reply detection', 'Tasks for each rep'],
+    items: [
+        { text: 'Microsoft 365 mailboxes' },
+        { text: 'Sequence builder with reply detection' },
+        { text: 'Tasks for each rep' },
+    ],
 }, {
     when: 'v0.3',
     title: 'Leads, integrations and reporting',
-    items: ['Lead inbox and routing', 'Embedded forms', 'Slack, API and MCP server', 'Dashboards'],
+    items: [
+        { text: 'REST API and MCP server', done: true },
+        { text: 'Lead inbox and routing' },
+        { text: 'Embedded forms' },
+        { text: 'Slack' },
+        { text: 'Dashboards' },
+    ],
 }, {
     when: 'Later',
     title: 'After v0.3',
-    items: ['Gmail mailboxes', 'Deals and pipeline', 'A/B subject lines', 'Audit log'],
+    items: [
+        { text: 'Gmail mailboxes' },
+        { text: 'Deals and pipeline' },
+        { text: 'A/B subject lines' },
+        { text: 'Audit log' },
+    ],
 }]
 </script>
 
@@ -29,7 +58,10 @@ const stations = [{
                 <span class="when">{{ station.when }}</span>
                 <h4>{{ station.title }}</h4>
                 <ul>
-                    <li v-for="item in station.items" :key="item">{{ item }}</li>
+                    <li v-for="item in station.items" :key="item.text" :class="{ done: item.done }">
+                        <Check v-if="item.done" :size="14" :stroke-width="2.5" aria-label="Done" />
+                        {{ item.text }}
+                    </li>
                 </ul>
             </li>
         </ol>
@@ -112,6 +144,17 @@ ul {
     color: var(--muted);
     display: grid;
     gap: 6px;
+}
+
+li.done {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+li.done svg {
+    display: inline;
+    vertical-align: -2px;
+    margin-right: 2px;
 }
 
 @media (max-width: 860px) {

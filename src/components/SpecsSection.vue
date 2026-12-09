@@ -10,6 +10,8 @@ const columns = [
         ['Sign-in', 'Microsoft, or email and password'],
     ],
     [
+        ['API', 'REST under /api/v1, with an OpenAPI 3.1 spec and scoped personal access tokens'],
+        ['MCP', 'Streamable HTTP at /api/v1/mcp, using the same tokens'],
         ['Encryption', 'AES-256-GCM, TLS 1.3 with ML-KEM, ML-DSA signatures'],
         ['Roles', 'Admin, manager and member, with team hierarchy'],
         ['Built with', 'Laravel for Go, Vue 3, Nuxt UI and Tailwind'],

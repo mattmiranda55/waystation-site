@@ -1,10 +1,33 @@
 <script setup lang="ts">
-import { Ban, ChartLine, CodeXml, Funnel, Palette, Webhook } from 'lucide-vue-next'
+import { Ban, ChartLine, FileDown, Funnel, Palette, Webhook } from 'lucide-vue-next'
 import { screenshot } from '../site'
 import BrowserFrame from './BrowserFrame.vue'
+import CodeFrame from './CodeFrame.vue'
 import RouteStop from './RouteStop.vue'
 
-const features = [{
+const apiExample = `
+# Contacts at the SQL stage
+curl "https://crm.yourcompany.com/api/v1/contacts?lifecycle_stage=sql" \\
+  -H "Authorization: Bearer wst_..."
+
+# Connect Claude Code to the MCP server
+claude mcp add --transport http waystation \\
+  https://crm.yourcompany.com/api/v1/mcp \\
+  --header "Authorization: Bearer wst_..."
+`
+
+type Feature = {
+    milestone: string
+    available?: boolean
+    title: string
+    body: string
+    points: string[]
+    shot?: string
+    alt?: string
+    code?: string
+}
+
+const features: Feature[] = [{
     milestone: 'v0.1',
     title: 'Contacts and companies',
     body: 'Every contact has an owner, a lifecycle stage and a timeline of emails, opens, clicks and notes.',
@@ -47,6 +70,18 @@ const features = [{
     points: ['Form builder with embed code', 'Routing rules by team', 'Slack notifications and lead claiming'],
     shot: 'leads',
     alt: 'Lead inbox',
+}, {
+    milestone: 'Working now',
+    available: true,
+    title: 'REST API and MCP server',
+    body: 'Read and write contacts, companies, notes and tasks from your own code or an AI agent, with the same permissions as the app.',
+    points: [
+        'An OpenAPI 3.1 spec generated from the code',
+        'Personal access tokens with scopes',
+        'An MCP tool for each API operation',
+        'Markdown docs and llms.txt for agents',
+    ],
+    code: apiExample,
 }]
 
 const more = [{
@@ -62,9 +97,9 @@ const more = [{
     title: 'Webhooks',
     body: 'Keep suppressions in sync with your other senders. Every delivery is stored and can be resent.',
 }, {
-    icon: CodeXml,
-    title: 'REST API and MCP server',
-    body: 'A documented API with personal access tokens, and an MCP server with OAuth sign-in.',
+    icon: FileDown,
+    title: 'CSV export',
+    body: 'Export any table: every row, the filtered view or a selection, with a choice of columns.',
 }, {
     icon: ChartLine,
     title: 'Analytics',
@@ -80,14 +115,15 @@ const more = [{
     <RouteStop id="features" label="02 / Features" title="Contacts, campaigns and sequences in one place.">
         <div v-for="(feature, i) in features" :key="feature.title" class="feature" :class="{ flip: i % 2 }">
             <div class="copy">
-                <span class="milestone">{{ feature.milestone }}</span>
+                <span class="milestone" :class="{ available: feature.available }">{{ feature.milestone }}</span>
                 <h3>{{ feature.title }}</h3>
                 <p>{{ feature.body }}</p>
                 <ul>
                     <li v-for="point in feature.points" :key="point">{{ point }}</li>
                 </ul>
             </div>
-            <BrowserFrame :src="screenshot(feature.shot)" :alt="feature.alt" />
+            <CodeFrame v-if="feature.code" title="Terminal" :code="feature.code" />
+            <BrowserFrame v-else-if="feature.shot" :src="screenshot(feature.shot)" :alt="feature.alt ?? ''" />
         </div>
 
         <div class="grid">
@@ -163,6 +199,11 @@ li::before {
     border-radius: 4px;
     background: var(--accent-soft);
     color: var(--accent-soft-text);
+}
+
+.milestone.available {
+    background: var(--accent);
+    color: var(--accent-text);
 }
 
 .grid {
