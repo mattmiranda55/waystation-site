@@ -11,17 +11,22 @@ bun run dev
 
 `bun run build` type checks and writes the site to `dist/`. `bun run preview` serves that build.
 
-## Deploying to Cloudflare Pages
+## Deploying
 
-Connect the repo in Cloudflare Pages with these build settings:
+The site runs as a Cloudflare Worker with static assets, named `waystation-site`. Workers Builds builds and deploys it on every push to `master`.
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Vue |
+| Git repository | `mattmiranda55/waystation-site` |
+| Production branch | `master` |
 | Build command | `bun run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Preview deploy command | `npx wrangler preview` |
+| Root directory | `/` |
 
-Pages installs with Bun when it finds `bun.lock`. If a build runs npm instead, set a `BUN_VERSION` environment variable on the project. Then add `waystation.mattmiranda.dev` under the project's Custom domains.
+The repo has no Wrangler config. `wrangler deploy` detects the Vite build and serves `dist/` as static assets. It's live at `waystation.mattmiranda.dev` (a custom domain on the Worker) and `waystation-site.mattmiranda55.workers.dev`.
+
+Pushes only start a build if the Cloudflare Workers and Pages GitHub app can see this repo. If a push doesn't show up under the Worker's builds, check the app's repository access at github.com/settings/installations. To deploy without a push, start a build of `master` from the Worker's dashboard.
 
 ## Screenshots
 
