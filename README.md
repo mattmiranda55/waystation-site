@@ -28,6 +28,10 @@ The repo has no Wrangler config. `wrangler deploy` detects the Vite build and se
 
 Pushes only start a build if the Cloudflare Workers and Pages GitHub app can see this repo. If a push doesn't show up under the Worker's builds, check the app's repository access at github.com/settings/installations. To deploy without a push, start a build of `master` from the Worker's dashboard.
 
+## Install script
+
+`/install.sh` redirects to the copy attached to Waystation's latest GitHub release, set in `public/_redirects`. It's a 302 so the redirect isn't cached past the next release. The script itself lives in the Waystation repo.
+
 ## Screenshots
 
 Screenshots load from `lava.mattmiranda.dev/waystation`, in a light and a dark version that follow the site's theme. The list is in `src/site.ts`.
