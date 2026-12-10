@@ -19,6 +19,13 @@
     --band-text: #ffffff;
     --rail: #1f5c45;
     --shadow: 0 1px 2px rgb(15 18 17 / 0.04), 0 12px 40px -12px rgb(15 18 17 / 0.18);
+    --code-bg: #ffffff;
+    --code-bar: #f2f2ef;
+    --code-border: #e4e3df;
+    --code-text: #17191a;
+    --code-muted: #5f6461;
+    --code-active: #ffffff;
+    --code-accent: #1f5c45;
 }
 
 html.dark {
@@ -39,6 +46,13 @@ html.dark {
     --band-text: #e7eae8;
     --rail: #2f6b54;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 48px -12px rgb(0 0 0 / 0.6);
+    --code-bg: #0f1211;
+    --code-bar: #161a18;
+    --code-border: #272d2a;
+    --code-text: #e7eae8;
+    --code-muted: #8e9692;
+    --code-active: #1c211f;
+    --code-accent: #4fb38a;
 }
 
 * {

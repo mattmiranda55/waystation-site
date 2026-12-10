@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { repo, screenshot } from '../site'
 import BrowserFrame from './BrowserFrame.vue'
+import InstallBar from './InstallBar.vue'
 </script>
 
 <template>
@@ -16,6 +17,7 @@ import BrowserFrame from './BrowserFrame.vue'
                 <a class="btn btn-primary" :href="repo">View on GitHub</a>
                 <a class="btn btn-outline" href="#features">See the features</a>
             </div>
+            <InstallBar />
             <div class="shot">
                 <BrowserFrame :src="screenshot('contacts')" alt="Contacts list in Waystation" url="crm.yourcompany.com/contacts" eager />
             </div>
