@@ -28,7 +28,8 @@ type Feature = {
 }
 
 const features: Feature[] = [{
-    milestone: 'v0.1',
+    milestone: 'Working now',
+    available: true,
     title: 'Contacts and companies',
     body: 'Every contact has an owner, a lifecycle stage and a timeline of emails, opens, clicks and notes.',
     points: [
@@ -40,7 +41,8 @@ const features: Feature[] = [{
     shot: 'contact',
     alt: 'Contact page',
 }, {
-    milestone: 'v0.1',
+    milestone: 'Working now',
+    available: true,
     title: 'Email campaigns',
     body: "Send to a list or segment through Amazon SES, throttled to your account's send rate across every worker.",
     points: [
@@ -52,7 +54,7 @@ const features: Feature[] = [{
     shot: 'campaign-report',
     alt: 'Campaign report',
 }, {
-    milestone: 'v0.2',
+    milestone: 'Built, in testing',
     title: 'Sales sequences',
     body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies.",
     points: [

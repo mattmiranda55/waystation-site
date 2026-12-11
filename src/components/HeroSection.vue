@@ -7,7 +7,7 @@ import InstallBar from './InstallBar.vue'
 <template>
     <div class="hero">
         <div class="wrap">
-            <span class="status"><i />Early development. The API and MCP server are working.</span>
+            <span class="status"><i />Early development. Contacts, campaigns and sequences work. No release yet.</span>
             <h1>A CRM <em>without limits</em>.</h1>
             <p class="lede">
                 No caps on contacts, lists, users or send size, and no per-contact pricing. Contacts, email campaigns and sales

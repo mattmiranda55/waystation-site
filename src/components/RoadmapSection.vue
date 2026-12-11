@@ -6,31 +6,34 @@ type Station = {
     when: string
     title: string
     now?: boolean
+    done?: boolean
     items: { text: string, done?: boolean }[]
 }
 
 const stations: Station[] = [{
-    when: 'v0.1 · In progress',
+    when: 'v0.1 · Built',
     title: 'Contacts and campaigns',
-    now: true,
+    done: true,
     items: [
         { text: 'Sign-in, password reset and first-run setup', done: true },
-        { text: 'Contacts, companies and importers' },
-        { text: 'Lists and segments' },
-        { text: 'Campaigns through Amazon SES' },
-        { text: 'Suppression list and webhooks' },
+        { text: 'Contacts, companies and importers', done: true },
+        { text: 'Lists and segments', done: true },
+        { text: 'Campaigns through Amazon SES', done: true },
+        { text: 'Suppression list and webhooks', done: true },
     ],
 }, {
-    when: 'v0.2',
+    when: 'v0.2 · Built, in testing',
     title: 'Sequences',
+    done: true,
     items: [
-        { text: 'Microsoft 365 mailboxes' },
-        { text: 'Sequence builder with reply detection' },
-        { text: 'Tasks for each rep' },
+        { text: 'Microsoft 365 mailboxes', done: true },
+        { text: 'Sequence builder with reply detection', done: true },
+        { text: 'Tasks for each rep', done: true },
     ],
 }, {
-    when: 'v0.3',
+    when: 'v0.3 · In progress',
     title: 'Leads, integrations and reporting',
+    now: true,
     items: [
         { text: 'REST API and MCP server', done: true },
         { text: 'Lead inbox and routing' },
@@ -53,12 +56,12 @@ const stations: Station[] = [{
 <template>
     <RouteStop id="roadmap" label="04 / Roadmap" title="Where it's headed.">
         <ol class="line">
-            <li v-for="station in stations" :key="station.when" class="station" :class="{ now: station.now }">
+            <li v-for="station in stations" :key="station.when" class="station" :class="{ now: station.now, done: station.done }">
                 <div class="dot" />
                 <span class="when">{{ station.when }}</span>
                 <h4>{{ station.title }}</h4>
                 <ul>
-                    <li v-for="item in station.items" :key="item.text" :class="{ done: item.done }">
+                    <li v-for="item in station.items" :key="item.text" :class="{ checked: item.done }">
                         <Check v-if="item.done" :size="14" :stroke-width="2.5" aria-label="Done" />
                         {{ item.text }}
                     </li>
@@ -93,7 +96,7 @@ const stations: Station[] = [{
 }
 
 .line::after {
-    width: 12.5%;
+    width: 50%;
     background: var(--rail);
 }
 
@@ -115,6 +118,11 @@ const stations: Station[] = [{
 
 .now .dot {
     border: 5px solid var(--signal);
+}
+
+.station.done .dot {
+    background: var(--rail);
+    border-color: var(--rail);
 }
 
 .when {
@@ -146,12 +154,12 @@ ul {
     gap: 6px;
 }
 
-li.done {
+li.checked {
     color: var(--accent);
     font-weight: 500;
 }
 
-li.done svg {
+li.checked svg {
     display: inline;
     vertical-align: -2px;
     margin-right: 2px;
