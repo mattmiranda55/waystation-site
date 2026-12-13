@@ -36,10 +36,11 @@ const stations: Station[] = [{
     now: true,
     items: [
         { text: 'REST API and MCP server', done: true },
-        { text: 'Lead inbox and routing' },
-        { text: 'Embedded forms' },
+        { text: 'Teams and managers', done: true },
+        { text: 'Lead inbox and routing', done: true },
+        { text: 'Embedded signup forms' },
         { text: 'Slack' },
-        { text: 'Dashboards' },
+        { text: 'Analytics and dashboards' },
     ],
 }, {
     when: 'Later',

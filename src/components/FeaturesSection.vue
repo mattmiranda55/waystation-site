@@ -66,10 +66,16 @@ const features: Feature[] = [{
     shot: 'sequence-builder',
     alt: 'Sequence builder',
 }, {
-    milestone: 'v0.3',
+    milestone: 'Working now',
+    available: true,
     title: 'Inbound leads',
-    body: 'Embedded forms and the API create contacts, drop them in a lead inbox and route them to an owner or team.',
-    points: ['Form builder with embed code', 'Routing rules by team', 'Slack notifications and lead claiming'],
+    body: 'Leads from the API land in a lead inbox and are routed to an owner or team. Embedded signup forms are in progress.',
+    points: [
+        'A separate key for each lead source',
+        'Contacts deduped by email',
+        'Round robin within a team, with a fallback owner',
+        'Qualify, reject or reassign from the inbox',
+    ],
     shot: 'leads',
     alt: 'Lead inbox',
 }, {

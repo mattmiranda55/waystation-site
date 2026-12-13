@@ -13,7 +13,7 @@ const columns = [
         ['API', 'REST under /api/v1, with an OpenAPI 3.1 spec and scoped personal access tokens'],
         ['MCP', 'Streamable HTTP at /api/v1/mcp, using the same tokens'],
         ['Encryption', 'AES-256-GCM for stored data. TLS prefers ML-KEM (X25519MLKEM768), with X25519 as the fallback.'],
-        ['Roles', 'Admin, manager, marketing and member'],
+        ['Roles', 'Admin, manager, marketing and member. Managers edit records owned by their team.'],
         ['Built with', 'Laravel for Go, Vue 3, Nuxt UI and Tailwind'],
         ['License', 'GNU AGPL-3.0'],
     ],
