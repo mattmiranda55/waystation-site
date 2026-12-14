@@ -31,7 +31,7 @@ const features: Feature[] = [{
     milestone: 'Working now',
     available: true,
     title: 'Contacts and companies',
-    body: 'Every contact has an owner, a lifecycle stage and a timeline of emails, opens, clicks and notes.',
+    body: 'Assign an owner, track lifecycle changes and see email activity alongside notes on the contact timeline.',
     points: [
         'Custom fields, tags and owners',
         'Contacts join their company by email domain',
@@ -44,7 +44,7 @@ const features: Feature[] = [{
     milestone: 'Working now',
     available: true,
     title: 'Email campaigns',
-    body: "Send to a list or segment through Amazon SES, throttled to your account's send rate across every worker.",
+    body: 'Send a broadcast now or schedule it for a list or segment through Amazon SES. Automated series are planned.',
     points: [
         'Open and click reports, with machine opens flagged',
         'Bounces and complaints suppressed automatically',
@@ -54,12 +54,12 @@ const features: Feature[] = [{
     shot: 'campaign-report',
     alt: 'Campaign report',
 }, {
-    milestone: 'Built, in testing',
+    milestone: 'In development',
     title: 'Sales sequences',
     body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies.",
     points: [
         'Email, wait and task steps',
-        "Replies unenroll the contact. Out-of-office replies don't.",
+        'Optional stop on reply, with automatic reply detection',
         "Business-hours sending in the rep's timezone",
         'Daily send limits per mailbox',
     ],
@@ -69,7 +69,7 @@ const features: Feature[] = [{
     milestone: 'Working now',
     available: true,
     title: 'Inbound leads',
-    body: 'Leads from the API land in a lead inbox and are routed to an owner or team. Embedded signup forms are in progress.',
+    body: 'Hosted forms, embedded forms and the API feed the same lead inbox. Route leads to an owner or team.',
     points: [
         'A separate key for each lead source',
         'Contacts deduped by email',
@@ -107,14 +107,14 @@ const more = [{
 }, {
     icon: FileDown,
     title: 'CSV export',
-    body: 'Export any table: every row, the filtered view or a selection, with a choice of columns.',
+    body: 'Export contacts, list members and campaign recipients with the columns you choose.',
 }, {
     icon: ChartLine,
-    title: 'Analytics',
+    title: 'Analytics (planned)',
     body: 'Email trends, audience growth, rep activity and the lifecycle funnel on shared dashboards.',
 }, {
     icon: Palette,
-    title: 'Your branding',
+    title: 'Your branding (planned)',
     body: 'Set a brand color and logo for the app, public pages and emails.',
 }]
 </script>

@@ -7,7 +7,7 @@ const links = [
     { href: '#features', label: 'Features' },
     { href: '#screenshots', label: 'Screenshots' },
     { href: '#roadmap', label: 'Roadmap' },
-    { href: docs(''), label: 'Docs' },
+    { href: docs('features.md'), label: 'Docs' },
 ]
 </script>
 

@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import { repo, screenshot } from '../site'
+import { docs, repo, screenshot } from '../site'
 import BrowserFrame from './BrowserFrame.vue'
-import InstallBar from './InstallBar.vue'
 </script>
 
 <template>
     <div class="hero">
         <div class="wrap">
-            <span class="status"><i />Early development. Contacts, campaigns and sequences work. No release yet.</span>
-            <h1>A CRM <em>without limits</em>.</h1>
+            <span class="status"><i />In development. Beta builds are planned.</span>
+            <h1>A CRM <em>without contact caps</em>.</h1>
             <p class="lede">
-                No caps on contacts, lists, users or send size, and no per-contact pricing. Contacts, email campaigns and sales
-                sequences live in one app, and campaigns send through your own Amazon SES account.
+                Keep sales and marketing on the same contact list in your own database. Send campaigns through Amazon SES
+                and sales sequences through Microsoft 365. Waystation is open source and free to self-host.
             </p>
             <div class="ctas">
                 <a class="btn btn-primary" :href="repo">View on GitHub</a>
-                <a class="btn btn-outline" href="#features">See the features</a>
+                <a class="btn btn-outline" :href="docs('development.md')">Run from source</a>
             </div>
-            <InstallBar />
             <div class="shot">
                 <BrowserFrame :src="screenshot('contacts')" alt="Contacts list in Waystation" url="crm.yourcompany.com/contacts" eager />
             </div>

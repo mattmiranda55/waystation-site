@@ -13,17 +13,17 @@ const rows = [
 </script>
 
 <template>
-    <RouteStop id="why" label="01 / Why Waystation" title="Most CRMs bill by contact tier, even when sending is cheap.">
+    <RouteStop id="why" label="01 / Why Waystation" title="One contact list for sales and marketing.">
         <template #intro>
-            Teams often add a second tool for campaigns to keep the bill down, which splits contacts across two systems. Waystation
-            keeps them together, and the cost doesn't change as your list grows.
+            When your CRM and email tool have separate lists, keeping them in sync takes work. Waystation uses the same
+            contact records for both. You pay for hosting and email delivery. Waystation charges no per-contact fee.
         </template>
         <div class="scroll">
             <table>
                 <thead>
                     <tr>
                         <th><span class="sr-only">Topic</span></th>
-                        <th>Typical CRM</th>
+                        <th>Example tiered plan</th>
                         <th>Waystation</th>
                     </tr>
                 </thead>

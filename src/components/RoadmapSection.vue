@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Check } from 'lucide-vue-next'
+import { docs } from '../site'
 import RouteStop from './RouteStop.vue'
 
 type Station = {
@@ -11,7 +12,7 @@ type Station = {
 }
 
 const stations: Station[] = [{
-    when: 'v0.1 · Built',
+    when: 'v0.1 · In the codebase',
     title: 'Contacts and campaigns',
     done: true,
     items: [
@@ -22,7 +23,7 @@ const stations: Station[] = [{
         { text: 'Suppression list and webhooks', done: true },
     ],
 }, {
-    when: 'v0.2 · Built, in testing',
+    when: 'v0.2 · In the codebase',
     title: 'Sequences',
     done: true,
     items: [
@@ -35,16 +36,27 @@ const stations: Station[] = [{
     title: 'Leads, integrations and reporting',
     now: true,
     items: [
-        { text: 'REST API and MCP server', done: true },
+        { text: 'REST API and MCP with personal access tokens', done: true },
         { text: 'Teams and managers', done: true },
         { text: 'Lead inbox and routing', done: true },
-        { text: 'Embedded signup forms' },
-        { text: 'Slack' },
+        { text: 'Hosted and embedded signup forms', done: true },
+        { text: 'Slack notifications and actions', done: true },
+        { text: 'MCP sign-in with OAuth and embedded CRM views' },
+        { text: 'Custom branding' },
         { text: 'Analytics and dashboards' },
     ],
 }, {
+    when: 'Planned before stable',
+    title: 'Marketing automations',
+    items: [
+        { text: 'Start a series when a contact joins a list or submits a form' },
+        { text: 'Send through Amazon SES on each contact’s own schedule' },
+        { text: 'Branch on current list membership or contact owner' },
+        { text: 'See each step on the contact timeline' },
+    ],
+}, {
     when: 'Later',
-    title: 'After v0.3',
+    title: 'After the first stable release',
     items: [
         { text: 'Gmail mailboxes' },
         { text: 'Deals and pipeline' },
@@ -56,6 +68,10 @@ const stations: Station[] = [{
 
 <template>
     <RouteStop id="roadmap" label="04 / Roadmap" title="Where it's headed.">
+        <template #intro>
+            Checkmarks show what’s in the source code. The version numbers group features for development.
+            See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
+        </template>
         <ol class="line">
             <li v-for="station in stations" :key="station.when" class="station" :class="{ now: station.now, done: station.done }">
                 <div class="dot" />

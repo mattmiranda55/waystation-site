@@ -3,6 +3,7 @@ import { docs, repo } from '../site'
 
 const links = [
     { href: docs('features.md'), label: 'Features' },
+    { href: docs('roadmap.md'), label: 'Beta roadmap' },
     { href: docs('api.md'), label: 'API' },
     { href: docs('mcp.md'), label: 'MCP server' },
     { href: docs('changelog.md'), label: 'Changelog' },
