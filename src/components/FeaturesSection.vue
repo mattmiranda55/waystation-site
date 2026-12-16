@@ -43,8 +43,8 @@ const features: Feature[] = [{
 }, {
     milestone: 'Working now',
     available: true,
-    title: 'Email campaigns',
-    body: 'Send a broadcast now or schedule it for a list or segment through Amazon SES. Automated series are planned.',
+    title: 'Broadcasts',
+    body: 'Send one email to a list or segment through Amazon SES, now or on a schedule. Drip campaigns are planned.',
     points: [
         'Open and click reports, with machine opens flagged',
         'Bounces and complaints suppressed automatically',
@@ -52,16 +52,17 @@ const features: Feature[] = [{
         'Subscription types and a preference center',
     ],
     shot: 'campaign-report',
-    alt: 'Campaign report',
+    alt: 'Broadcast report',
 }, {
     milestone: 'In development',
     title: 'Sales sequences',
-    body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies.",
+    body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies. A sequence belongs to the rep who built it.",
     points: [
-        'Email, wait and task steps',
-        'Optional stop on reply, with automatic reply detection',
+        'Email, wait and task steps, with stop on reply',
+        'Fillable steps a rep can swap for one contact',
+        'A versioned sales template bank with stats per version',
+        'Open and click tracking, switchable per sequence',
         "Business-hours sending in the rep's timezone",
-        'Daily send limits per mailbox',
     ],
     shot: 'sequence-builder',
     alt: 'Sequence builder',
@@ -107,7 +108,7 @@ const more = [{
 }, {
     icon: FileDown,
     title: 'CSV export',
-    body: 'Export contacts, list members and campaign recipients with the columns you choose.',
+    body: 'Export contacts, list members and broadcast recipients with the columns you choose.',
 }, {
     icon: ChartLine,
     title: 'Analytics (planned)',
@@ -120,7 +121,7 @@ const more = [{
 </script>
 
 <template>
-    <RouteStop id="features" label="02 / Features" title="Contacts, campaigns and sequences in one place.">
+    <RouteStop id="features" label="02 / Features" title="Contacts, broadcasts and sequences in one place.">
         <div v-for="(feature, i) in features" :key="feature.title" class="feature" :class="{ flip: i % 2 }">
             <div class="copy">
                 <span class="milestone" :class="{ available: feature.available }">{{ feature.milestone }}</span>

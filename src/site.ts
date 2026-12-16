@@ -19,7 +19,7 @@ export const screens = [
     { name: 'contacts', label: 'Contacts', path: '/contacts' },
     { name: 'contact', label: 'Contact', path: '/contacts/412' },
     { name: 'company', label: 'Company', path: '/companies/38' },
-    { name: 'campaign-report', label: 'Campaign report', path: '/campaigns/17' },
+    { name: 'campaign-report', label: 'Broadcast report', path: '/campaigns/17' },
     { name: 'sequence-builder', label: 'Sequence builder', path: '/sequences/4/edit' },
     { name: 'leads', label: 'Lead inbox', path: '/leads' },
     { name: 'form-builder', label: 'Form builder', path: '/forms/2/edit' },

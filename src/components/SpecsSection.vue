@@ -5,7 +5,7 @@ const columns = [
     [
         ['Ships as', 'A single binary that serves the app, the tracking endpoint and the queue workers'],
         ['Databases', 'PostgreSQL, MySQL or SQLite'],
-        ['Campaign email', 'Amazon SES, with SNS for bounces and complaints'],
+        ['Marketing email','Amazon SES, with SNS for bounces and complaints'],
         ['Sales email', 'Microsoft 365 through Microsoft Graph'],
         ['Sign-in', 'Microsoft, or email and password'],
     ],

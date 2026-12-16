@@ -9,7 +9,7 @@ import BrowserFrame from './BrowserFrame.vue'
             <span class="status"><i />In development. Beta builds are planned.</span>
             <h1>A CRM <em>without contact caps</em>.</h1>
             <p class="lede">
-                Keep sales and marketing on the same contact list in your own database. Send campaigns through Amazon SES
+                Keep sales and marketing on the same contact list in your own database. Send broadcasts through Amazon SES
                 and sales sequences through Microsoft 365. Waystation is open source and free to self-host.
             </p>
             <div class="ctas">

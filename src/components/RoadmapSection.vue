@@ -13,13 +13,13 @@ type Station = {
 
 const stations: Station[] = [{
     when: 'v0.1 · In the codebase',
-    title: 'Contacts and campaigns',
+    title: 'Contacts and broadcasts',
     done: true,
     items: [
         { text: 'Sign-in, password reset and first-run setup', done: true },
         { text: 'Contacts, companies and importers', done: true },
         { text: 'Lists and segments', done: true },
-        { text: 'Campaigns through Amazon SES', done: true },
+        { text: 'Broadcasts through Amazon SES', done: true },
         { text: 'Suppression list and webhooks', done: true },
     ],
 }, {
@@ -47,17 +47,18 @@ const stations: Station[] = [{
     ],
 }, {
     when: 'Planned before stable',
-    title: 'Marketing automations',
+    title: 'Drip campaigns',
     items: [
-        { text: 'Start a series when a contact joins a list or submits a form' },
-        { text: 'Send through Amazon SES on each contact’s own schedule' },
-        { text: 'Branch on current list membership or contact owner' },
-        { text: 'See each step on the contact timeline' },
+        { text: 'An email series through Amazon SES on one static list' },
+        { text: 'Start after a contact joins, or from a date field once or every year' },
+        { text: 'Per-email conditions on fields and tags, checked at send' },
+        { text: 'A list editor and a visual editor' },
     ],
 }, {
     when: 'Later',
     title: 'After the first stable release',
     items: [
+        { text: 'Drip campaigns started by segments, forms, tags or owner changes' },
         { text: 'Gmail mailboxes' },
         { text: 'Deals and pipeline' },
         { text: 'A/B subject lines' },
