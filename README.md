@@ -30,9 +30,9 @@ Pushes only start a build if the Cloudflare Workers and Pages GitHub app can see
 
 ## Install script
 
-Keep the install bar hidden until Waystation publishes a stable release. The homepage links to the development setup in the meantime. Update the feature labels and beta roadmap link when release status changes.
+The hero's install bar (`src/components/InstallBar.vue`) shows the install, dry run and manual install commands. Update its note and the hero status line when release status changes.
 
-`/install.sh` redirects to the copy attached to Waystation's latest GitHub release, set in `public/_redirects`. It's a 302 so the redirect isn't cached past the next release. The script itself lives in the Waystation repo.
+`/install.sh` redirects to the copy attached to Waystation's latest GitHub release, set in `public/_redirects`. GitHub's latest release skips pre-releases, so a release marked as a pre-release breaks the install command until one that isn't is published. It's a 302 so the redirect isn't cached past the next release. The script itself lives in the Waystation repo.
 
 ## Screenshots
 
