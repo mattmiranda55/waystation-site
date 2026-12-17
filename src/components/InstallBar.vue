@@ -62,7 +62,7 @@ async function copy() {
 </span></code></pre>
     </div>
     <p class="notes">
-        <span class="soon">Works from the first release.</span>
+        <span class="soon">Installs the latest beta.</span>
         Linux with systemd: Debian, Ubuntu or the RHEL family, on amd64 or arm64.
     </p>
 </template>

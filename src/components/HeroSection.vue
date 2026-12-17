@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { docs, repo, screenshot } from '../site'
 import BrowserFrame from './BrowserFrame.vue'
+import InstallBar from './InstallBar.vue'
 </script>
 
 <template>
     <div class="hero">
         <div class="wrap">
-            <span class="status"><i />In development. Beta builds are planned.</span>
+            <span class="status"><i />In development. Beta builds are available.</span>
             <h1>A CRM <em>without contact caps</em>.</h1>
             <p class="lede">
                 Keep sales and marketing on the same contact list in your own database. Send broadcasts through Amazon SES
@@ -16,6 +17,7 @@ import BrowserFrame from './BrowserFrame.vue'
                 <a class="btn btn-primary" :href="repo">View on GitHub</a>
                 <a class="btn btn-outline" :href="docs('development.md')">Run from source</a>
             </div>
+            <InstallBar />
             <div class="shot">
                 <BrowserFrame :src="screenshot('contacts')" alt="Contacts list in Waystation" url="crm.yourcompany.com/contacts" eager />
             </div>
