@@ -24,9 +24,9 @@ const stations: Station[] = [{
         { text: 'Slack, REST API and MCP server', done: true },
     ],
 }, {
-    when: 'Next beta · In the source',
+    when: 'Beta 2 · December 2026',
     title: 'Drip campaigns, sales templates and reporting',
-    now: true,
+    done: true,
     items: [
         { text: 'Drip campaigns with conditional emails', done: true },
         { text: 'Canvas editors for drip campaigns and sequences', done: true },
@@ -41,8 +41,9 @@ const stations: Station[] = [{
         { text: 'Notifications and search', done: true },
     ],
 }, {
-    when: 'Before stable',
+    when: 'Next · Before stable',
     title: 'Release checks',
+    now: true,
     items: [
         { text: 'Fresh installs on PostgreSQL, MySQL and SQLite' },
         { text: 'Large imports, exports and audiences' },
@@ -65,7 +66,7 @@ const stations: Station[] = [{
 <template>
     <RouteStop id="roadmap" label="04 / Roadmap" title="Where it's headed.">
         <template #intro>
-            Most of what’s planned for the first stable release is in the source. Checkmarks show what’s built. See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
+            Most of what’s planned for the first stable release is in Beta 2. Checkmarks show what’s released. See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
         </template>
         <ol class="line">
             <li v-for="station in stations" :key="station.when" class="station" :class="{ now: station.now, done: station.done }">
@@ -108,7 +109,7 @@ const stations: Station[] = [{
 }
 
 .line::after {
-    width: 25%;
+    width: 50%;
     background: var(--rail);
 }
 

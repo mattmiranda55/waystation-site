@@ -17,7 +17,7 @@ claude mcp add --transport http waystation \\
 `
 
 type Feature = {
-    released?: boolean
+    added?: boolean
     title: string
     body: string
     points: string[]
@@ -27,7 +27,6 @@ type Feature = {
 }
 
 const features: Feature[] = [{
-    released: true,
     title: 'Contacts and companies',
     body: 'Assign an owner, track lifecycle changes and see email activity alongside notes on the contact timeline.',
     points: [
@@ -39,7 +38,6 @@ const features: Feature[] = [{
     shot: 'contact',
     alt: 'Contact page',
 }, {
-    released: true,
     title: 'Broadcasts',
     body: 'Send one email to a list or segment through Amazon SES, now or on a schedule.',
     points: [
@@ -51,6 +49,7 @@ const features: Feature[] = [{
     shot: 'campaign-report',
     alt: 'Broadcast report',
 }, {
+    added: true,
     title: 'Drip campaigns',
     body: 'An email series through Amazon SES that each contact moves through on their own schedule, starting when they join a list.',
     points: [
@@ -63,18 +62,18 @@ const features: Feature[] = [{
     shot: 'drip-builder',
     alt: 'Drip campaign editor',
 }, {
-    released: true,
     title: 'Sales sequences',
     body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies. A sequence belongs to the rep who built it.",
     points: [
         'Email, wait and task steps, with stop on reply',
         "Business-hours sending in the rep's timezone",
         'A daily send limit for each mailbox',
-        'Replies and out-of-office mail on the contact timeline',
+        'Replies and bounces picked up from the mailbox',
     ],
     shot: 'sequence-builder',
     alt: 'Sequence builder',
 }, {
+    added: true,
     title: 'Sales templates and fillable steps',
     body: 'Reps pick from a shared template bank. A sequence author marks which steps a rep can swap for one contact, and the rest stay fixed.',
     points: [
@@ -86,7 +85,6 @@ const features: Feature[] = [{
     shot: 'sequence-report',
     alt: 'Sequence report with results for each template',
 }, {
-    released: true,
     title: 'Inbound leads',
     body: 'Hosted forms, embedded forms and the API feed the same lead inbox. Route leads to an owner or team.',
     points: [
@@ -98,6 +96,7 @@ const features: Feature[] = [{
     shot: 'leads',
     alt: 'Lead inbox',
 }, {
+    added: true,
     title: 'Analytics and dashboards',
     body: 'Email trends, audience growth, rep activity and the lifecycle funnel over 30 days, 90 days or 12 months.',
     points: [
@@ -109,12 +108,11 @@ const features: Feature[] = [{
     shot: 'dashboard',
     alt: 'Dashboard',
 }, {
-    released: true,
     title: 'REST API and MCP server',
-    body: 'Read and write contacts, companies, notes and tasks from your own code or an AI agent, with the same permissions as the app.',
+    body: 'Read contacts, lists, broadcasts, sequences and reports from your own code or an AI agent, and write contacts, companies, notes and tasks. The app’s permissions apply.',
     points: [
         'An OpenAPI 3.1 spec generated from the code',
-        'Personal access tokens with scopes',
+        'Personal access tokens with scopes, or OAuth sign-in for MCP clients',
         'An MCP tool for each API operation',
         'Markdown docs and llms.txt for agents',
     ],
@@ -124,7 +122,7 @@ const features: Feature[] = [{
 const more = [{
     icon: Funnel,
     title: 'Lists and segments',
-    body: 'Static lists and dynamic segments on fields, tags and last activity, with membership history.',
+    body: 'Static lists and dynamic segments on fields, tags and email activity, with membership history.',
 }, {
     icon: Ban,
     title: 'Suppression list',
@@ -164,12 +162,9 @@ const more = [{
 
 <template>
     <RouteStop id="features" label="02 / Features" title="Contacts, marketing email and sequences in one place.">
-        <template #intro>
-            Features marked “New since Beta 1” are in the source and go out with the next beta.
-        </template>
         <div v-for="(feature, i) in features" :key="feature.title" class="feature" :class="{ flip: i % 2 }">
             <div class="copy">
-                <span class="milestone" :class="{ released: feature.released }">{{ feature.released ? 'In Beta 1' : 'New since Beta 1' }}</span>
+                <span v-if="feature.added" class="milestone">New in Beta 2</span>
                 <h3>{{ feature.title }}</h3>
                 <p>{{ feature.body }}</p>
                 <ul>
@@ -185,7 +180,7 @@ const more = [{
                 <component :is="item.icon" :size="22" />
                 <h4>{{ item.title }}</h4>
                 <p>{{ item.body }}</p>
-                <span v-if="item.added" class="milestone">New since Beta 1</span>
+                <span v-if="item.added" class="milestone">New in Beta 2</span>
             </div>
         </div>
     </RouteStop>
@@ -258,11 +253,6 @@ li::before {
     border-radius: 4px;
     background: var(--accent-soft);
     color: var(--accent-soft-text);
-}
-
-.milestone.released {
-    background: var(--accent);
-    color: var(--accent-text);
 }
 
 .grid {

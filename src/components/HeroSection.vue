@@ -7,7 +7,7 @@ import InstallBar from './InstallBar.vue'
 <template>
     <div class="hero">
         <div class="wrap">
-            <span class="status"><i />Beta 1 is out. Drip campaigns and dashboards are in the source.</span>
+            <span class="status"><i />Beta 2 is out, with drip campaigns and dashboards.</span>
             <h1>A CRM <em>without contact caps</em>.</h1>
             <p class="lede">
                 Keep sales and marketing on the same contact list in your own database. Send broadcasts and drip campaigns

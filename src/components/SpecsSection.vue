@@ -11,7 +11,7 @@ const columns = [
     ],
     [
         ['API', 'REST under /api/v1, with an OpenAPI 3.1 spec and scoped personal access tokens'],
-        ['MCP', 'Streamable HTTP at /api/v1/mcp, using the same tokens. OAuth sign-in is new since Beta 1.'],
+        ['MCP', 'Streamable HTTP at /api/v1/mcp, with OAuth sign-in or the same tokens'],
         ['Encryption', 'Waystation uses AES-256-GCM for encrypted fields.'],
         ['Roles', 'Admin, manager, marketing and member. Managers edit records owned by their team.'],
         ['Built with', 'Laravel for Go, Vue 3, Nuxt UI and Tailwind'],
