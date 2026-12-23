@@ -17,7 +17,7 @@ export const screenshot = (name: string) => `${screenshotHost}/${name}-${isDark.
 
 export const screens = [
     { name: 'contacts', label: 'Contacts', path: '/contacts' },
-    { name: 'contact', label: 'Contact', path: '/contacts/1000' },
+    { name: 'contact', label: 'Contact', path: '/contacts/1389' },
     { name: 'company', label: 'Company', path: '/companies/16' },
     { name: 'campaign-report', label: 'Broadcast report', path: '/broadcasts/13' },
     { name: 'drip-builder', label: 'Drip campaign editor', path: '/drip-campaigns/1/edit' },

@@ -35,6 +35,10 @@ const stations: Station[] = [{
         { text: 'Custom branding', done: true },
         { text: 'Embedded CRM views', done: true },
         { text: 'MCP sign-in with OAuth', done: true },
+        { text: 'Segments on opens and clicks', done: true },
+        { text: 'Bounce detection for sequence emails', done: true },
+        { text: 'Lists, broadcasts and reports over the API and MCP', done: true },
+        { text: 'Notifications and search', done: true },
     ],
 }, {
     when: 'Before stable',
@@ -61,7 +65,7 @@ const stations: Station[] = [{
 <template>
     <RouteStop id="roadmap" label="04 / Roadmap" title="Where it's headed.">
         <template #intro>
-            Every feature planned for the first stable release is in the source. Checkmarks show what’s built. See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
+            Most of what’s planned for the first stable release is in the source. Checkmarks show what’s built. See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
         </template>
         <ol class="line">
             <li v-for="station in stations" :key="station.when" class="station" :class="{ now: station.now, done: station.done }">
