@@ -12,47 +12,38 @@ type Station = {
 }
 
 const stations: Station[] = [{
-    when: 'v0.1 · In the codebase',
-    title: 'Contacts and broadcasts',
+    when: 'Beta 1 · December 2026',
+    title: 'Contacts, broadcasts, sequences and leads',
     done: true,
     items: [
-        { text: 'Sign-in, password reset and first-run setup', done: true },
         { text: 'Contacts, companies and importers', done: true },
-        { text: 'Lists and segments', done: true },
-        { text: 'Broadcasts through Amazon SES', done: true },
+        { text: 'Lists, segments and broadcasts', done: true },
         { text: 'Suppression list and webhooks', done: true },
+        { text: 'Microsoft 365 sequences and tasks', done: true },
+        { text: 'Lead inbox, routing and signup forms', done: true },
+        { text: 'Slack, REST API and MCP server', done: true },
     ],
 }, {
-    when: 'v0.2 · In the codebase',
-    title: 'Sequences',
-    done: true,
-    items: [
-        { text: 'Microsoft 365 mailboxes', done: true },
-        { text: 'Sequence builder with reply detection', done: true },
-        { text: 'Tasks for each rep', done: true },
-    ],
-}, {
-    when: 'v0.3 · In progress',
-    title: 'Leads, integrations and reporting',
+    when: 'Next beta · In the source',
+    title: 'Drip campaigns, sales templates and reporting',
     now: true,
     items: [
-        { text: 'REST API and MCP with personal access tokens', done: true },
-        { text: 'Teams and managers', done: true },
-        { text: 'Lead inbox and routing', done: true },
-        { text: 'Hosted and embedded signup forms', done: true },
-        { text: 'Slack notifications and actions', done: true },
-        { text: 'MCP sign-in with OAuth and embedded CRM views' },
-        { text: 'Custom branding' },
-        { text: 'Analytics and dashboards' },
+        { text: 'Drip campaigns with conditional emails', done: true },
+        { text: 'Canvas editors for drip campaigns and sequences', done: true },
+        { text: 'Sales template bank and fillable steps', done: true },
+        { text: 'Analytics and dashboards', done: true },
+        { text: 'Custom branding', done: true },
+        { text: 'Embedded CRM views', done: true },
+        { text: 'MCP sign-in with OAuth', done: true },
     ],
 }, {
-    when: 'Planned before stable',
-    title: 'Drip campaigns',
+    when: 'Before stable',
+    title: 'Release checks',
     items: [
-        { text: 'An email series through Amazon SES on one static list' },
-        { text: 'Start after a contact joins, or from a date field once or every year' },
-        { text: 'Per-email conditions on fields and tags, checked at send' },
-        { text: 'A list editor and a visual editor' },
+        { text: 'Fresh installs on PostgreSQL, MySQL and SQLite' },
+        { text: 'Large imports, exports and audiences' },
+        { text: 'Recovery after interrupted sends and restarts' },
+        { text: 'Backup and restore' },
     ],
 }, {
     when: 'Later',
@@ -70,8 +61,7 @@ const stations: Station[] = [{
 <template>
     <RouteStop id="roadmap" label="04 / Roadmap" title="Where it's headed.">
         <template #intro>
-            Checkmarks show what’s in the source code. The version numbers group features for development.
-            See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
+            Every feature planned for the first stable release is in the source. Checkmarks show what’s built. See the <a :href="docs('roadmap.md')">beta roadmap</a> for the planned release order.
         </template>
         <ol class="line">
             <li v-for="station in stations" :key="station.when" class="station" :class="{ now: station.now, done: station.done }">
@@ -114,7 +104,7 @@ const stations: Station[] = [{
 }
 
 .line::after {
-    width: 50%;
+    width: 25%;
     background: var(--rail);
 }
 

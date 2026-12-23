@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, ChartLine, FileDown, Funnel, Palette, Webhook } from 'lucide-vue-next'
+import { Ban, FileDown, Funnel, MessageSquare, Network, Palette, SquareCode, SlidersHorizontal, Webhook } from 'lucide-vue-next'
 import { screenshot } from '../site'
 import BrowserFrame from './BrowserFrame.vue'
 import CodeFrame from './CodeFrame.vue'
@@ -17,8 +17,7 @@ claude mcp add --transport http waystation \\
 `
 
 type Feature = {
-    milestone: string
-    available?: boolean
+    released?: boolean
     title: string
     body: string
     points: string[]
@@ -28,8 +27,7 @@ type Feature = {
 }
 
 const features: Feature[] = [{
-    milestone: 'Working now',
-    available: true,
+    released: true,
     title: 'Contacts and companies',
     body: 'Assign an owner, track lifecycle changes and see email activity alongside notes on the contact timeline.',
     points: [
@@ -41,10 +39,9 @@ const features: Feature[] = [{
     shot: 'contact',
     alt: 'Contact page',
 }, {
-    milestone: 'Working now',
-    available: true,
+    released: true,
     title: 'Broadcasts',
-    body: 'Send one email to a list or segment through Amazon SES, now or on a schedule. Drip campaigns are planned.',
+    body: 'Send one email to a list or segment through Amazon SES, now or on a schedule.',
     points: [
         'Open and click reports, with machine opens flagged',
         'Bounces and complaints suppressed automatically',
@@ -54,21 +51,42 @@ const features: Feature[] = [{
     shot: 'campaign-report',
     alt: 'Broadcast report',
 }, {
-    milestone: 'In development',
+    title: 'Drip campaigns',
+    body: 'An email series through Amazon SES that each contact moves through on their own schedule, starting when they join a list.',
+    points: [
+        'Start after joining, on a date field, or every year on that date',
+        'Send a different email to contacts who match a condition',
+        'Edit on a canvas or as a list, and lock it against changes',
+        'Preview the path one contact will take',
+        'Reports for each email and each variant',
+    ],
+    shot: 'drip-builder',
+    alt: 'Drip campaign editor',
+}, {
+    released: true,
     title: 'Sales sequences',
     body: "Sequence emails go out from each rep's own Microsoft 365 mailbox, threaded as replies. A sequence belongs to the rep who built it.",
     points: [
         'Email, wait and task steps, with stop on reply',
-        'Fillable steps a rep can swap for one contact',
-        'A versioned sales template bank with stats per version',
-        'Open and click tracking, switchable per sequence',
         "Business-hours sending in the rep's timezone",
+        'A daily send limit for each mailbox',
+        'Replies and out-of-office mail on the contact timeline',
     ],
     shot: 'sequence-builder',
     alt: 'Sequence builder',
 }, {
-    milestone: 'Working now',
-    available: true,
+    title: 'Sales templates and fillable steps',
+    body: 'Reps pick from a shared template bank. A sequence author marks which steps a rep can swap for one contact, and the rest stay fixed.',
+    points: [
+        'Versioned templates with stats for each version',
+        "Recommendations from a contact's tags and fields",
+        'Private copies a rep can edit and share to the bank',
+        'Open and click tracking, switchable per sequence',
+    ],
+    shot: 'sequence-report',
+    alt: 'Sequence report with results for each template',
+}, {
+    released: true,
     title: 'Inbound leads',
     body: 'Hosted forms, embedded forms and the API feed the same lead inbox. Route leads to an owner or team.',
     points: [
@@ -80,8 +98,18 @@ const features: Feature[] = [{
     shot: 'leads',
     alt: 'Lead inbox',
 }, {
-    milestone: 'Working now',
-    available: true,
+    title: 'Analytics and dashboards',
+    body: 'Email trends, audience growth, rep activity and the lifecycle funnel over 30 days, 90 days or 12 months.',
+    points: [
+        'Arrange any report as a widget on your own dashboard',
+        'Share a dashboard with your team or everyone',
+        'Rep activity rolled up by team',
+        'Embed a dashboard or a single widget in another app',
+    ],
+    shot: 'dashboard',
+    alt: 'Dashboard',
+}, {
+    released: true,
     title: 'REST API and MCP server',
     body: 'Read and write contacts, companies, notes and tasks from your own code or an AI agent, with the same permissions as the app.',
     points: [
@@ -96,7 +124,7 @@ const features: Feature[] = [{
 const more = [{
     icon: Funnel,
     title: 'Lists and segments',
-    body: 'Static lists and dynamic segments on fields, tags and engagement, with membership history.',
+    body: 'Static lists and dynamic segments on fields, tags and last activity, with membership history.',
 }, {
     icon: Ban,
     title: 'Suppression list',
@@ -108,23 +136,40 @@ const more = [{
 }, {
     icon: FileDown,
     title: 'CSV export',
-    body: 'Export contacts, list members and broadcast recipients with the columns you choose.',
+    body: 'Export contacts, leads, tasks and broadcast recipients with the columns you choose, for the current filters or selected rows.',
 }, {
-    icon: ChartLine,
-    title: 'Analytics (planned)',
-    body: 'Email trends, audience growth, rep activity and the lifecycle funnel on shared dashboards.',
+    icon: SlidersHorizontal,
+    title: 'Subscription preferences',
+    body: 'Contacts choose which email types they get. Marketing email needs an opt-in by default.',
+}, {
+    icon: MessageSquare,
+    title: 'Slack',
+    body: 'Post new leads and replies to a channel, look up contacts and claim a lead from the message.',
+}, {
+    icon: Network,
+    title: 'Teams and org charts',
+    body: 'Managers edit the contacts their team owns. Companies show who reports to whom.',
+}, {
+    icon: SquareCode,
+    title: 'Embedded views',
+    body: 'Show a contact, company or dashboard inside another app with a signed token.',
+    added: true,
 }, {
     icon: Palette,
-    title: 'Your branding (planned)',
+    title: 'Your branding',
     body: 'Set a brand color and logo for the app, public pages and emails.',
+    added: true,
 }]
 </script>
 
 <template>
-    <RouteStop id="features" label="02 / Features" title="Contacts, broadcasts and sequences in one place.">
+    <RouteStop id="features" label="02 / Features" title="Contacts, marketing email and sequences in one place.">
+        <template #intro>
+            Features marked “New since Beta 1” are in the source and go out with the next beta.
+        </template>
         <div v-for="(feature, i) in features" :key="feature.title" class="feature" :class="{ flip: i % 2 }">
             <div class="copy">
-                <span class="milestone" :class="{ available: feature.available }">{{ feature.milestone }}</span>
+                <span class="milestone" :class="{ released: feature.released }">{{ feature.released ? 'In Beta 1' : 'New since Beta 1' }}</span>
                 <h3>{{ feature.title }}</h3>
                 <p>{{ feature.body }}</p>
                 <ul>
@@ -140,6 +185,7 @@ const more = [{
                 <component :is="item.icon" :size="22" />
                 <h4>{{ item.title }}</h4>
                 <p>{{ item.body }}</p>
+                <span v-if="item.added" class="milestone">New since Beta 1</span>
             </div>
         </div>
     </RouteStop>
@@ -156,6 +202,10 @@ const more = [{
 
 .feature + .feature {
     border-top: 1px solid var(--border);
+}
+
+.feature.flip {
+    grid-template-columns: 7fr 5fr;
 }
 
 .feature.flip .copy {
@@ -210,7 +260,7 @@ li::before {
     color: var(--accent-soft-text);
 }
 
-.milestone.available {
+.milestone.released {
     background: var(--accent);
     color: var(--accent-text);
 }
@@ -243,6 +293,10 @@ h4 {
     color: var(--ink);
 }
 
+.cell .milestone {
+    margin-top: 12px;
+}
+
 .cell p {
     margin: 0;
     font-size: 14px;
@@ -250,7 +304,8 @@ h4 {
 }
 
 @media (max-width: 860px) {
-    .feature {
+    .feature,
+    .feature.flip {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;
     }

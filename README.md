@@ -36,4 +36,6 @@ The hero's install bar (`src/components/InstallBar.vue`) shows the install, dry 
 
 ## Screenshots
 
-Screenshots load from `lava.mattmiranda.dev/waystation`, in a light and a dark version that follow the site's theme. The list is in `src/site.ts`.
+Screenshots load from `lava.mattmiranda.dev/waystation`, in a light and a dark version that follow the site's theme. The list is in `src/site.ts`. A frame shows its caption in place of an image that isn't on the CDN yet.
+
+Upload each screen as `<name>-light.png` and `<name>-dark.png` at 2880 × 1800. `screenshots/` is ignored by git, so new captures can wait there until they're uploaded.

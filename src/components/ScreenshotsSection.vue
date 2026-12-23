@@ -10,6 +10,7 @@ const screen = computed(() => screens.find((s) => s.name === current.value)!)
 
 <template>
     <RouteStop id="screenshots" label="03 / Screenshots" title="Take a look around.">
+        <template #intro>These screens come from the current source, which is ahead of Beta 1.</template>
         <div class="tabs" role="tablist" aria-label="Screens">
             <button
                 v-for="s in screens"
@@ -28,11 +29,9 @@ const screen = computed(() => screens.find((s) => s.name === current.value)!)
 <style scoped>
 .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    margin-bottom: 20px;
-    scrollbar-width: none;
+    margin-bottom: 24px;
 }
 
 button {

@@ -1,10 +1,15 @@
 <script setup lang="ts">
-defineProps<{
+import { ref, watch } from 'vue'
+
+const props = defineProps<{
     src: string
     alt: string
     url?: string
     eager?: boolean
 }>()
+
+const missing = ref(false)
+watch(() => props.src, () => (missing.value = false))
 </script>
 
 <template>
@@ -13,7 +18,8 @@ defineProps<{
             <b /><b /><b />
             <span v-if="url">{{ url }}</span>
         </div>
-        <img :src :alt :loading="eager ? 'eager' : 'lazy'" />
+        <div v-if="missing" class="missing" role="img" :aria-label="alt">{{ alt }}</div>
+        <img v-else :src :alt width="2880" height="1800" :loading="eager ? 'eager' : 'lazy'" @error="missing = true" />
     </div>
 </template>
 
@@ -56,5 +62,15 @@ defineProps<{
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.missing {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2880 / 1800;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--surface-2);
 }
 </style>
